@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather App</title>
+    <!-- Use Inter font for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode clear-weather">
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <input type="checkbox" id="theme-switch" hidden>
+        <label for="theme-switch" class="toggle-label" aria-label="Toggle Dark Mode">
+            <i class="fas fa-sun"></i>
+            <i class="fas fa-moon"></i>
+            <span class="toggle-ball"></span>
+        </label>
+    </div>
+
+    <main class="app-container glass-panel">
+        <header class="app-header">
+            <form id="search-form" class="search-bar">
+                <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off"
+                    spellcheck="false" required>
+                <button type="submit" id="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+            <div id="error-message" class="error-message hidden" role="alert">City not found. Please try again.</div>
+        </header>
+
+        <section class="weather-content">
+            <!-- Loading State -->
+            <div id="loading" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Weather Details -->
+            <div id="weather-data" class="weather-info hidden">
+                <div class="location">
+                    <h1 id="city-name">London, GB</h1>
+                    <p id="date-time">Wed, 12 Oct • 10:30 AM</p>
+                </div>
+
+                <div class="current-weather">
+                    <div class="weather-icon-container">
+                        <img id="weather-icon" src="https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/clear-day.svg"
+                            alt="Weather Condition Icon">
+                    </div>
+                    <div class="temperature">
+                        <span id="temp-value">22</span><span class="temp-unit">°C</span>
+                    </div>
+                    <h2 id="weather-condition">Clear Sky</h2>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind</span>
+                            <span id="wind-speed" class="detail-value">5 km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-tint"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">45%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value">1012 hPa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
